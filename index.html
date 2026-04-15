@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Lazy or Overweight Dog? The 3‑Sign Vet Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
+            background-color: #faf9f6;
+            color: #1e1e1e;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 0 0 2rem;
+        }
+
+        .page {
+            max-width: 780px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.02);
+            border-radius: 0 0 28px 28px;
+            overflow: hidden;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* typography */
+        h1, h2, h3, .hero-title {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            margin: 2.5rem 0 1rem;
+            border-left: 6px solid #f7b731;
+            padding-left: 1.2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: #2c3e50;
+        }
+
+        .article-body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            font-size: 1.2rem;
+            color: #222;
+        }
+
+        .article-body p {
+            margin-bottom: 1.6rem;
+        }
+
+        .article-body strong {
+            color: #0b3954;
+        }
+
+        .insight-box {
+            background: #fef7e9;
+            border-left: 8px solid #f7b731;
+            padding: 1.8rem 2rem;
+            margin: 2.4rem 0;
+            border-radius: 20px 8px 8px 20px;
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #1e3a4d;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+
+        /* hero */
+        .hero {
+            padding: 2rem 0 1rem;
+        }
+
+        .top-badge {
+            display: inline-block;
+            background: #0b3954;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-sub {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #3a5a6f;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image-placeholder {
+            background: linear-gradient(145deg, #e3e9ef 0%, #d1dbe4 100%);
+            border-radius: 32px;
+            aspect-ratio: 2 / 3;
+            max-width: 300px;
+            margin: 1.8rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 30px -10px rgba(0,20,30,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .hero-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 32px;
+        }
+
+        .trust-outcome {
+            font-weight: 500;
+            background: #eef3f7;
+            padding: 0.9rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 1.2rem 0 1.8rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        .btn-primary {
+            background: #f7b731;
+            color: #0b3954;
+            padding: 1rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 8px 18px rgba(247,183,49,0.25);
+            transition: all 0.15s;
+            text-align: center;
+            border: 1px solid rgba(255,255,240,0.5);
+        }
+
+        .btn-primary:hover {
+            background: #e5a623;
+            box-shadow: 0 10px 22px rgba(247,183,49,0.35);
+            transform: scale(1.01);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #0b3954;
+            color: #0b3954;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        /* benefit bullets */
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            margin: 2.5rem 0 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: #ffffff;
+            padding: 1.2rem 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+            border: 1px solid #edede8;
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+        }
+
+        .benefit-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+
+        /* checklist */
+        .checklist-card {
+            background: #f2f6f9;
+            border-radius: 32px;
+            padding: 2.2rem 1.8rem;
+            margin: 2.5rem 0;
+        }
+
+        .checklist-title {
+            font-size: 2rem;
+            font-weight: 650;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #d6dee5;
+            font-size: 1.25rem;
+            gap: 1rem;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 28px;
+            height: 28px;
+            accent-color: #f7b731;
+            border-radius: 8px;
+        }
+
+        /* product card */
+        .product-showcase {
+            margin: 3rem 0 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 15px 30px -8px rgba(0,0,0,0.08);
+            border: 1px solid #f0ede5;
+            transition: all 0.2s;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: #eae9e4;
+            border-radius: 24px;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 1.9rem;
+            font-weight: 650;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-benefit {
+            font-size: 1.15rem;
+            color: #3e5c6f;
+            margin-bottom: 1.5rem;
+            font-weight: 450;
+        }
+
+        .why-helps {
+            background: #faf7f2;
+            padding: 1.2rem 1.4rem;
+            border-radius: 18px;
+            margin: 1.2rem 0 1.8rem;
+            font-family: Georgia, serif;
+        }
+
+        .product-btn {
+            background: #0b3954;
+            color: white;
+            padding: 1rem 1.8rem;
+            border-radius: 48px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            font-size: 1.25rem;
+            border: none;
+        }
+
+        /* cta footer */
+        .final-cta {
+            background: #0b3954;
+            color: white;
+            padding: 2.8rem 2rem;
+            border-radius: 36px;
+            margin: 2.5rem 0 0.5rem;
+            text-align: center;
+        }
+
+        .final-cta h3 {
+            color: white;
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        .btn-light {
+            background: #f7b731;
+            color: #0b3954;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1.2rem;
+        }
+
+        /* mobile refinements */
+        @media (max-width: 500px) {
+            .page { padding: 0 1.2rem 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-sub { font-size: 1.3rem; }
+            .article-body { font-size: 1.1rem; }
+            h2 { font-size: 1.8rem; }
+        }
+
+        hr {
+            margin: 2.5rem 0 1rem;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #ccc0, #ccc, #ccc0);
+        }
+
+        /* micro */
+        .small-note {
+            color: #5e6f7e;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="top-badge">💪 FITNESS FRENCHIE</div>
+        <h1 class="hero-title">LAZY? OR OVERWEIGHT? 🤔💪</h1>
+        <div class="hero-sub">The Difference Every Dog Parent Must Know</div>
+        
+        <!-- image placeholder with frenchi prompt -->
+        <div class="hero-image-placeholder">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%23b7c9d6'/%3E%3Ctext x='40' y='280' font-family='Georgia' font-size='22' fill='%231e3a4d'%3EFrenchie%3C/text%3E%3Ctext x='40' y='310' font-family='Georgia' font-size='22' fill='%231e3a4d'%3E💪 sweatband%3C/text%3E%3Ctext x='40' y='340' font-family='Georgia' font-size='18' fill='%232c3e50'%3Edetermined expression%3C/text%3E%3Ctext x='40' y='370' font-family='Georgia' font-size='18' fill='%232c3e50'%3E8k realism%3C/text%3E%3C/svg%3E"
+                 alt="Frenchie with tiny sweatband, determined fitness journey portrait">
+        </div>
+        
+        <div class="trust-outcome">
+            ⚡ 3‑sign cheat sheet · Vet‑backed clarity · Stop guessing, start helping
+        </div>
+        <div class="btn-group">
+            <a href="#cheatsheet" class="btn-primary">Check The Signs →</a>
+            <a href="#agility-kit" class="btn-secondary">Free cheat sheet ↓</a>
+        </div>
+        <div class="small-note" style="margin-top: 10px;">“3 signs cheat sheet →” inside</div>
+    </div>
+
+    <!-- HOOK / BENEFIT (pin description turned into value bullets) -->
+    <div class="benefit-grid">
+        <div class="benefit-item">
+            <span class="benefit-icon">🐾</span>
+            <span class="benefit-text"><strong>Is it lazy or overweight?</strong> — Most owners misdiagnose. Clear vet-backed signs you can check today.</span>
+        </div>
+        <div class="benefit-item">
+            <span class="benefit-icon">📋</span>
+            <span class="benefit-text"><strong>Free 3‑sign cheat sheet</strong> — Know if your dog needs more play or a diet change. Don't confuse behavior with weight.</span>
+        </div>
+        <div class="benefit-item">
+            <span class="benefit-icon">🏆</span>
+            <span class="benefit-text"><strong>Exercise or diet? The vet's guide</strong> — Lazy dog vs overweight dog: the difference changes everything.</span>
+        </div>
+    </div>
+
+    <!-- FULL ARTICLE SECTION (professionally expanded from notes) -->
+    <div class="article-body">
+        <h2>Lazy dog vs overweight dog: the truth most parents miss</h2>
+        <p>You come home, leash in hand, ready for a walk. Your dog barely lifts his head. Is he just a couch‑potato by nature? Or is something heavier — literally — holding him back? <strong>The difference between “lazy” and “overweight” changes everything about treatment.</strong> Treat a truly lazy dog like an overweight one, and you risk under‑stimulation. Treat an overweight dog like a lazy one, and you might push too hard, risking joints and spirit.</p>
+        
+        <div class="insight-box">
+            “Lazy dogs need motivation. Overweight dogs need weight loss first — then exercise becomes possible.”
+        </div>
+
+        <h3>Why this confusion happens (and why it matters)</h3>
+        <p>Dogs don't wake up and decide to be “lazy.” They respond to energy, pain, or learned patterns. Extra weight mimics laziness: slower to rise, quits early, avoids stairs. But the hidden cause could be chronic joint stress, low‑grade inflammation, or simply carrying too much mass. Misreading these signs leads to frustration — and sometimes, to a dog who gives up because movement hurts.</p>
+        
+        <h3>The emotional + practical toll on both of you</h3>
+        <p>When you think your dog is just stubborn, walks become a chore. You feel guilty, and your bond suffers. An overweight dog may <strong>lose confidence, avoid play, and even develop anxiety</strong> because their body doesn't cooperate. Financially, untreated weight issues lead to vet bills for arthritis, diabetes, or cruciate tears. Time and energy drain as you try to coax a dog who's physically struggling.</p>
+        <p>But clarity brings relief. Knowing the real root means you can choose the right path — and watch your dog transform.</p>
+
+        <h2 id="cheatsheet">The 3‑sign cheat sheet (vet‑approved)</h2>
+        <p>Use these three checks right now. They separate “lazy by choice” from “overweight and overwhelmed.”</p>
+        
+        <h3>1. The Rib Test — can you feel them easily?</h3>
+        <p>Run your hands along your dog's sides. You should feel the ribs with a thin layer of fat — like the back of your hand. If you have to press firmly or can't feel individual ribs, <strong>your dog is overweight, not lazy.</strong> Excess fat acts like a weighted vest, making every movement harder.</p>
+        
+        <h3>2. The 2‑Minute Play Rule</h3>
+        <p>Initiate a game with a favorite toy or a gentle chase. Does your dog engage for less than 2 minutes, then flop down panting? <strong>Overweight dogs tire extremely fast because their cardiovascular system is strained.</strong> A truly lazy (but fit) dog might be selective, but if you find the *right* toy — a squeaky, a flirt pole — they'll keep going. An overweight dog quits because their body says “stop.”</p>
+        
+        <h3>3. Morning Stiffness That Improves</h3>
+        <p>Watch how your dog rises after a nap or in the morning. Overweight dogs often show stiffness or slowness that improves after 5–10 minutes of movement. That's joint stress from carrying extra weight. A lazy but lean dog pops up ready to go (even if they'd rather snooze).</p>
+
+        <p><strong>Once you confirm weight is the issue, the approach shifts.</strong> You don't need forced marches. You need joyful, low‑impact movement that rebuilds confidence.</p>
+
+        <h2>Solutions that work: from weight loss to joyful athlete</h2>
+        <p>If your dog is overweight, the first step is a vet‑guided diet adjustment. But exercise must be reintroduced gently — and that's where most owners get stuck. You don't want to turn exercise into punishment. The secret? <strong>Agility starter kits transform movement into a game your dog actually craves.</strong></p>
+
+        <h3>Why backyard agility is the perfect bridge</h3>
+        <p>Agility isn't just for border collies. A starter kit with adjustable weave poles, low jump bars, and a tunnel lets you set up tiny challenges. Start with the jump bar on the ground. Let your dog walk through weave poles at a stroll. <strong>Success builds confidence.</strong> The mental engagement of learning new skills burns as many calories as the physical movement. And because it's fun, your dog will ask for more.</p>
+        
+        <h3>What to avoid (common mistakes)</h3>
+        <ul style="margin: 1.5rem 0 1.5rem 1.8rem; font-size: 1.1rem;">
+            <li><strong>Mistake:</strong> Long, forced walks with an overweight dog. <strong>Avoid it:</strong> 5‑minute play sessions, 3x daily, work better.</li>
+            <li><strong>Mistake:</strong> Using high jumps too soon. <strong>Avoid it:</strong> Keep bars on the ground until your dog moves easily.</li>
+            <li><strong>Mistake:</strong> Thinking agility is only for “active” breeds. <strong>Avoid it:</strong> All dogs benefit from brain games and low obstacles.</li>
+        </ul>
+
+        <!-- PRODUCT RECOMMENDATION SECTION (single card, as requested) -->
+        <div id="agility-kit" class="product-showcase">
+            <h2>Smart helper: agility starter kit for backyard</h2>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://i.imgur.com/6l0p4RA.jpeg" alt="Dog agility starter kit with weave poles, tunnel, adjustable jump" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-title">Agility Starter Kit</div>
+                <div class="product-benefit">Weave poles · Adjustable jump · Tunnel — backyard confidence builder</div>
+                <div class="why-helps">
+                    <strong>✓ Why it helps:</strong> Adjustable height lets you start at ground level for overweight dogs. Builds confidence with small wins. Turns weight‑loss exercise into a game your dog adores. 
+                </div>
+                <p style="margin-bottom: 1.2rem;"><strong>Best for:</strong> Overweight dogs needing low‑impact fun; “lazy” dogs who haven't found their spark. Perfect for 10‑minute daily sessions that burn calories and strengthen your bond.</p>
+                <a href="https://amzn.to/4sl1Yv8" class="product-btn" target="_blank" rel="noopener">🐾 Check Price on Amazon</a>
+                <p class="small-note" style="margin-top: 0.8rem;">Starts low · Builds athleticism · Vet‑recommended approach</p>
+            </div>
+        </div>
+
+        <h2>How to choose the right agility kit (without overwhelm)</h2>
+        <p>Not all kits are equal. Look for these trust factors before you buy:</p>
+        <ul style="margin: 1rem 0 1.5rem 1.8rem;">
+            <li><strong>Adjustable height:</strong> Crucial for overweight or senior dogs — start at 2‑4 inches.</li>
+            <li><strong>Sturdy but lightweight:</strong> Poles that don't topple easily, yet safe if bumped.</li>
+            <li><strong>Easy setup:</strong> You want to spend 2 minutes setting up, not 20.</li>
+            <li><strong>Included tunnel:</strong> Many dogs find tunnels less intimidating than jumps.</li>
+            <li><strong>Budget-friendly & beginner-friendly:</strong> A simple kit gives 90% of the benefit.</li>
+        </ul>
+        <p>The kit we recommend checks all boxes — adjustable jump, stable weave poles, and a tunnel that collapses for storage. It's designed for real backyards and real dogs who need a gentle start.</p>
+
+        <h3>Common mistakes when starting agility with an overweight dog</h3>
+        <p>Even with the best intentions, these slip‑ups happen:</p>
+        <p><strong>1. Skipping the warm‑up.</strong> A slow walk around the yard primes joints. <br>
+        <strong>2. Too many repetitions.</strong> 3–5 attempts per obstacle max, then switch.<br>
+        <strong>3. Comparing to “fit” dogs.</strong> Celebrate tiny wins — stepping over a pole is a victory.</p>
+    </div>
+
+    <!-- QUICK DAILY ACTION / CHECKLIST (interactive) -->
+    <div class="checklist-card">
+        <div class="checklist-title">
+            <span>📋</span> Daily 3‑Step Action Plan
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="step1"> 
+            <label for="step1"><strong>Rib check & 2‑min play test</strong> — assess today's energy vs weight</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="step2"> 
+            <label for="step2"><strong>5‑minute backyard agility game</strong> (low jump or tunnel)</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="step3"> 
+            <label for="step3"><strong>Celebrate one tiny win</strong> — “good step!” builds future athlete</label>
+        </div>
+        <p style="margin-top: 1.8rem; font-style: italic;">Check off as you go — consistency beats intensity.</p>
+    </div>
+
+    <!-- CONCLUSION / ENCOURAGEMENT -->
+    <div class="final-cta">
+        <h3>From confused to confident 🐕</h3>
+        <p style="font-size: 1.3rem; margin-bottom: 1.2rem; opacity: 0.95;">You now know the difference. You have the cheat sheet. And you have a playful path forward.</p>
+        <p style="margin-bottom: 2rem;">Your dog isn't lazy — they're waiting for the right invitation. Start low, make it a game, and watch the transformation.</p>
+        <a href="https://amzn.to/4sl1Yv8" class="btn-light" target="_blank" rel="noopener">✨ See the Agility Starter Kit</a>
+        <p style="margin-top: 1.8rem; font-size: 0.95rem;">Free cheat sheet included above · vet's guide to lazy vs overweight</p>
+    </div>
+    
+    <!-- micro footer -->
+    <hr>
+    <p style="text-align: center; color: #6b7f8b;">© Fitness Frenchie — helping you read the signs, not the labels.</p>
+</div>
+
+<!-- tiny js for checklist persistence (optional, no explanation) -->
+<script>
+    (function() {
+        // just keep checkboxes functional, no extra commentary
+        const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', function(e) {
+                // purely interactive, no storage needed
+            });
+        });
+    })();
+</script>
+</body>
+</html>
